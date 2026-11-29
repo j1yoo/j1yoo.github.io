@@ -7,9 +7,9 @@
 # With set.seed(1) before a random draw, the draw is the same every time, so your output is the same as on the slides.
 # Run the lines in order. If you run a random draw again without its set.seed(1) line, you get a different sample.
 #
-# The script has five parts, like the slides. RStudio lists them in the outline of the script.
-# The check on slide 18 and the loops on slides 50, 51, and 52 take a few seconds each.
-# Slides 9, 15, 21, 22, 27, 34, 35, 38, 40, 49, and 53 are text. Slides 5, 10, 19, 36, and 37 show pictures, not data.
+# The script has five parts and an appendix, like the slides. RStudio lists them in the outline of the script.
+# The loops on slides 49, 50, 51, and 52 and the check on appendix slide 1 take a few seconds each.
+# Slides 9, 15, 19, 20, 26, 33, 34, 37, 39, and 48 and appendix slide 2 are text. Slides 5, 10, 18, 35, and 36 show pictures, not data.
 
 library(tidyverse)
 
@@ -62,39 +62,27 @@ anes |>
 bootstrap_dist |>
     summarize(se = sd(sci_therm_mean))   # spread of the 1,000 bootstrap means
 
-# Slide 18 (PDF p. 21): Checking the Bootstrap Standard Error
-set.seed(1)
-means <- midwest |>                              # 10,000 samples of 50 counties
-    rep_slice_sample(n = 50, reps = 10000) |>
-    group_by(replicate) |> summarize(xbar = mean(percollege))
-means |> summarize(true_se = sd(xbar))           # needs all 437 counties
-one_sample <- midwest |> slice_sample(n = 50)    # in practice: one sample
-boots <- one_sample |>
-    rep_slice_sample(prop = 1, replace = TRUE, reps = 1000) |>
-    group_by(replicate) |> summarize(xbar = mean(percollege))
-boots |> summarize(boot_se = sd(xbar))           # needs only the one sample
-
 
 # Part 2. Confidence Intervals ------------------------------------------------------------------
 
-# Slide 20 (PDF p. 24): Q: Where is Most of the Bootstrap Distribution?
+# Slide 21 (PDF p. 25): Q: Where is Most of the Bootstrap Distribution?
 bootstrap_plot # ggplot obj. from earlier
 
-# Slide 23 (PDF p. 27): Percentile Method
+# Slide 22 (PDF p. 26): Percentile Method
 perc_ci95 <- quantile(bootstrap_dist$sci_therm_mean,
                         probs = c(0.025, 0.975))
 perc_ci95
 
-# Slide 24 (PDF p. 28): Visualizing the CI
+# Slide 23 (PDF p. 27): Visualizing the CI
 bootstrap_plot_1 <- bootstrap_plot + geom_vline(xintercept = perc_ci95[1]) +
     geom_vline(xintercept = perc_ci95[2]); bootstrap_plot_1
 
-# Slide 25 (PDF p. 29): 99% Confidence Interval
+# Slide 24 (PDF p. 28): 99% Confidence Interval
 perc_ci99 <- quantile(bootstrap_dist$sci_therm_mean,
                         probs = c(0.005, 0.995))
 perc_ci99
 
-# Slide 26 (PDF p. 30): Visualizing the CIs
+# Slide 25 (PDF p. 29): Visualizing the CIs
 bootstrap_plot_2 <- bootstrap_plot_1 +
     geom_vline(xintercept = perc_ci99[1], color = "red") +
     geom_vline(xintercept = perc_ci99[2], color = "red"); bootstrap_plot_2
@@ -102,41 +90,45 @@ bootstrap_plot_2 <- bootstrap_plot_1 +
 
 # Part 3. Calculating Confidence Intervals ------------------------------------------------------
 
-# Slide 28 (PDF p. 33): Step 1: Define an Outcome of Interest
+# Slide 27 (PDF p. 32): Step 1: Define an Outcome of Interest
 anes |>
     specify(response = sci_therm)
 
-# Slide 29 (PDF p. 34): Step 2: Generate Bootstraps
+# Slide 28 (PDF p. 33): Step 2: Generate Bootstraps
 set.seed(1)
 anes |>
     specify(response = sci_therm) |>
-    generate(reps = 1000, type = "bootstrap")
+    generate(reps = 1000,
+             type = "bootstrap"  # "bootstrap": resample with replacement (today)
+                                 # "draw":      draw from a hypothesized population
+                                 # "permute":   shuffle (permutation test, next week)
+    )
 
-# Slide 30 (PDF p. 35): Step 3(a): Calculate Sample Statistics
+# Slide 29 (PDF p. 34): Step 3(a): Calculate Sample Statistics
 set.seed(1)
 boot_dist_infer <- anes |>
     specify(response = sci_therm) |>
     generate(reps = 1000, type = "bootstrap") |>
     calculate(stat = "mean"); boot_dist_infer
 
-# Slide 31 (PDF p. 36): Step 3(b): Visualize the Bootstrap Distribution
+# Slide 30 (PDF p. 35): Step 3(b): Visualize the Bootstrap Distribution
 visualize(boot_dist_infer)
 
-# Slide 32 (PDF p. 37): Step 4(a): Calculate the CI
+# Slide 31 (PDF p. 36): Step 4(a): Calculate the CI
 perc_ci_95 <- boot_dist_infer |>
     get_confidence_interval(level = 0.95, type = "percentile"); perc_ci_95
 
-# Slide 33 (PDF p. 38): Step 4(b): Visualize the CI
+# Slide 32 (PDF p. 37): Step 4(b): Visualize the CI
 visualize(boot_dist_infer) +
     shade_confidence_interval(endpoints = perc_ci_95)
 
 
 # Part 4. Bootstrap CIs for a Difference in Means -----------------------------------------------
 
-# Slide 39 (PDF p. 45): Trains Data
+# Slide 38 (PDF p. 44): Trains Data
 trains <- read_csv("https://bit.ly/3sUrtec"); trains
 
-# Slide 41 (PDF p. 47): Estimating the Difference in Means
+# Slide 40 (PDF p. 46): Estimating the Difference in Means
 diff_in_means <- trains |>
     group_by(treatment) |>
     summarize(post_mean = mean(numberim.post)) |>
@@ -145,7 +137,7 @@ diff_in_means <- trains |>
       values_from = post_mean
     ) |> mutate(ATE = `1` - `0`); diff_in_means
 
-# Slide 42 (PDF p. 48): Bootstrap for the Difference in Means
+# Slide 41 (PDF p. 47): Bootstrap for the Difference in Means
 set.seed(1)
 dim_boots <- trains |>
     rep_slice_sample(prop = 1, replace = TRUE, reps = 1000) |>
@@ -155,17 +147,17 @@ dim_boots <- trains |>
     mutate(ATE = `1` - `0`); dim_boots
 # R prints a note that the output is grouped by replicate. It is a message, not an error.
 
-# Slide 43 (PDF p. 49): Visualizing the Bootstraps
+# Slide 42 (PDF p. 48): Visualizing the Bootstraps
 dim_boots |>
     ggplot(aes(x = ATE)) +
     geom_histogram(aes(y = after_stat(density)), binwidth = 0.05, color = "white")
 
-# Slide 44 (PDF p. 50): Calculating the Percentile CI
+# Slide 43 (PDF p. 49): Calculating the Percentile CI
 dim_ci_95 <- dim_boots |>
     select(replicate, ATE) |>
     get_confidence_interval(level  = 0.95, type = "percentile"); dim_ci_95
 
-# Slide 45 (PDF p. 51): Change in Views/Opinions as the Outcome?
+# Slide 44 (PDF p. 50): Change in Views/Opinions as the Outcome?
 set.seed(1)
 change_ci_95 <- trains |>
     rep_slice_sample(prop = 1, replace = TRUE, reps = 1000) |>
@@ -176,15 +168,15 @@ change_ci_95 <- trains |>
     select(replicate, ATE) |>
     get_confidence_interval(level = 0.95, type = "percentile"); change_ci_95
 
-# Slide 46 (PDF p. 52): What is Different?
+# Slide 45 (PDF p. 51): What is Different?
 dim_ci_95[2] - dim_ci_95[1]
 change_ci_95[2] - change_ci_95[1]
 
-# Slide 47 (PDF p. 53): Width of CI Depends on Outcome Variability!
+# Slide 46 (PDF p. 52): Width of CI Depends on Outcome Variability!
 trains |> summarize(sd_post = sd(numberim.post),
                       sd_change = sd(numberim.post - numberim.pre))
 
-# Slide 48 (PDF p. 54): The infer Workflow
+# Slide 47 (PDF p. 53): The infer Workflow
 set.seed(1)
 dim_boots_infer <- trains |>
     mutate(treatment = if_else(treatment == 1, "Treated", "Control")) |>
@@ -197,10 +189,24 @@ dim_boots_infer |>
 
 # Part 5. Interpreting Confidence Intervals -----------------------------------------------------
 
-# Slide 50 (PDF p. 57): 100 Samples, 100 Confidence Intervals
-# The simulation of slide 49. A population of 1,000,000 people: 40% are interested in buying (demand = 1),
+# Slide 49 (PDF p. 56): The Simulation in R
+# The simulation of slide 48. A population of 1,000,000 people: 40% are interested in buying (demand = 1),
 # 60% are not (demand = 0). With rep() and times = c(400000, 600000), the 1 appears 400,000 times and the 0 appears 600,000 times.
 cybertruck <- tibble(demand = rep(c(1, 0), times = c(400000, 600000)))
+mu <- mean(cybertruck$demand); mu              # the population mean
+output <- tibble(contains = rep(NA, 100))      # 1. output: 100 rows
+for (r in 1:100) {                             # 2. sequence
+    set.seed(r)                                  # 3. body
+    ci <- cybertruck |> slice_sample(n = 1500) |> # a sample of 1,500 people
+      specify(response = demand) |> generate(reps = 1000, type = "bootstrap") |>
+      calculate(stat = "mean") |>
+      get_confidence_interval(level = 0.95, type = "percentile")
+    output$contains[r] <- ci$lower_ci < mu & mu < ci$upper_ci   # TRUE: CI contains mu
+  }
+output |> summarize(contains = mean(contains)) # the share that contains mu
+
+# Slide 50 (PDF p. 57): 100 Samples, 100 Confidence Intervals
+# The same samples as on slide 49 (set.seed(r) in every round). This time, we keep the two ends of every interval.
 trials <- tibble(trial = 1:100, lower = NA, upper = NA)          # 1. output: 100 rows
 for (r in 1:100) {                                               # 2. sequence
     set.seed(r)                                                  # 3. body
@@ -280,3 +286,18 @@ ggplot(rings, aes(x = sample, xend = sample, y = lower, yend = upper, color = re
     scale_color_manual(values = c("Contains the population mean" = "#3B8BD9", "Misses" = "#E8505B")) +
     labs(x = "Sample (1 to 100)", y = "95% CI for the mean of percollege", color = NULL) +
     theme(legend.position = "bottom")
+
+
+# Appendix --------------------------------------------------------------------------------------
+
+# Appendix slide 1 (PDF p. 62): Checking the Bootstrap Standard Error
+set.seed(1)
+means <- midwest |>                              # 10,000 samples of 50 counties
+    rep_slice_sample(n = 50, reps = 10000) |>
+    group_by(replicate) |> summarize(xbar = mean(percollege))
+means |> summarize(true_se = sd(xbar))           # needs all 437 counties
+one_sample <- midwest |> slice_sample(n = 50)    # in practice: one sample
+boots <- one_sample |>
+    rep_slice_sample(prop = 1, replace = TRUE, reps = 1000) |>
+    group_by(replicate) |> summarize(xbar = mean(percollege))
+boots |> summarize(boot_se = sd(xbar))           # needs only the one sample
