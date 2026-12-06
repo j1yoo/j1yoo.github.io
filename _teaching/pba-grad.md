@@ -100,6 +100,8 @@ materials:
     url: "/assets/courses/pba/PBA_10_The_Bootstrap_and_Confidence_Intervals_Grad.pdf"
     script_url: "/assets/courses/pba/PBA_10_The_Bootstrap_and_Confidence_Intervals_Grad.R"
   - title: "Week 14: Hypothesis Testing"
+    url: "/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.pdf"
+    script_url: "/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.R"
   - title: "Week 15: Models of Uncertainty"
   - title: "Final lecture: Inference for Regression"
   - title: "Week 16: Team Presentations and Q&A"
@@ -270,6 +272,7 @@ schedule_content: |
   </div>
 
   **Week 14 (Dec 10): Hypothesis Testing**
+  <a class="badge-slides" href="/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.pdf">Slides</a> <a class="badge-slides" href="/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.R" download>R script</a>
   - Hypothesis tests with infer; two-sample and permutation tests
   - Issues with hypothesis testing; power
   - <span class="badge-read badge-read-required"><i class="fas fa-book-open" aria-hidden="true"></i>Required reading:</span> [MD §§9.1–9.4](https://moderndive.com/9-hypothesis-testing.html#ht-activity) (randomization tests and interpretation); [IMS §20.1](https://openintro-ims1.netlify.app/inference-two-means#rand2mean) (two-means randomization test); [IMS §14.4](https://openintro-ims1.netlify.app/decerr#pow) (power).
