@@ -40,6 +40,7 @@ another_guess |>
 # Slide 13 (PDF p. 17): Statistical Thought Experiment
 set.seed(25)
 null_dist <- tibble(
+    # n: number of simulated polls (like reps in infer functions); size: sample size
     trump_share = rbinom(n = 1000, size = 1363, prob = 0.475) / 1363
   )
 ggplot(null_dist, aes(x = trump_share)) +
