@@ -64,6 +64,9 @@ mean(null_dist$trump_share <= 0.44)
 # Slide 21 (PDF p. 25): GSS Data from infer
 library(infer) # if you haven't done so already!
 gss # Subset of data from the General Social Survey (GSS).
+    # year: survey year (1973 to 2018); hompop: number of persons in the household
+    # finrela: family income compared with the average (self-rated); weight: survey weight
+    # hours: hours worked in the week before the survey
 
 # Slide 22 (PDF p. 26): What is the Average Hours Worked?
 gss |>
