@@ -49,7 +49,7 @@ ggplot(null_dist, aes(x = trump_share)) +
     geom_vline(xintercept = 0.475, linewidth = 1.25)
 
 # Slide 15 (PDF p. 19): P-Value
-mean(null_dist$trump_share < 0.44) + mean(null_dist$trump_share > 0.51)
+mean(null_dist$trump_share <= 0.44) + mean(null_dist$trump_share >= 0.51)
 
 # Slide 16 (PDF p. 20): Two-Sided P-Value
 ggplot(null_dist, aes(x = trump_share)) +
@@ -59,7 +59,7 @@ ggplot(null_dist, aes(x = trump_share)) +
     geom_vline(xintercept = 0.475, linewidth = 1.25)
 
 # Slide 17 (PDF p. 21): One-Sided Tests
-mean(null_dist$trump_share < 0.44)
+mean(null_dist$trump_share <= 0.44)
 
 # Slide 21 (PDF p. 25): GSS Data from infer
 library(infer) # if you haven't done so already!
