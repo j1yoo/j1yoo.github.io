@@ -103,8 +103,7 @@ materials:
     url: "/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.pdf"
     script_url: "/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.R"
   - title: "Week 15: Models of Uncertainty"
-  - title: "Final lecture: Inference for Regression"
-  - title: "Week 16: Team Presentations and Q&A"
+  - title: "Week 16: Inference for Regression and Team Presentations"
 
 schedule_content: |
   ## Weekly Schedule (Graduate, Thursdays)
@@ -278,7 +277,6 @@ schedule_content: |
   - <span class="badge-read badge-read-required"><i class="fas fa-book-open" aria-hidden="true"></i>Required reading:</span> [MD §§9.1–9.4](https://moderndive.com/9-hypothesis-testing.html#ht-activity) (randomization tests and interpretation); [IMS §20.1](https://openintro-ims1.netlify.app/inference-two-means#rand2mean) (two-means randomization test); [IMS §14.4](https://openintro-ims1.netlify.app/decerr#pow) (power).
   - <span class="badge-read badge-read-optional"><i class="fas fa-book-open" aria-hidden="true"></i>Further reading (optional):</span> [MD §§9.5–9.6](https://moderndive.com/9-hypothesis-testing.html#ht-case-study) (worked example and issues with testing).
   <div class="schedule-deliverables">
-  <i class="fas fa-clipboard-list deliv-icon"></i> <em>In-class exercise E6</em><br>
   <i class="fas fa-clipboard-list deliv-icon"></i> <em>Assignment 5 released</em><br>
   <span class="badge-due">Due:</span> Problem Set 3, Sun Dec 13
   </div>
@@ -292,21 +290,18 @@ schedule_content: |
   <span class="badge-due">Due:</span> Assignment 4
   </div>
 
-  **Final lecture (time to be announced): Inference for Regression**
-  - Either a separate make-up session or a longer last class on Dec 24; our TA will run a short survey, and the time will be announced on eeclass
-  - Uncertainty for regression coefficients
-  - Presenting OLS regressions
-  - <span class="badge-read badge-read-required"><i class="fas fa-book-open" aria-hidden="true"></i>Required reading:</span> [MD §§10.1–10.3](https://moderndive.com/10-inference-for-regression.html#regression-refresher) (regression tables, uncertainty, and conditions for inference); [IMS §25.1](https://openintro-ims1.netlify.app/inf-model-mlr#inf-mult-reg-soft) (multiple-regression output).
-  - <span class="badge-read badge-read-optional"><i class="fas fa-book-open" aria-hidden="true"></i>Further reading (optional):</span> QSS §7.3; [MD §10.4](https://moderndive.com/10-inference-for-regression.html#infer-regression) (simulation-based inference).
-
   ### Part IV: Presentations
 
-  **Week 16 (Dec 24): Team Presentations and Q&A**
-  - Each team presents for 15 minutes, followed by Q&A; exact slots depend on the number of teams
+  **Week 16 (Dec 24): Inference for Regression and Team Presentations**
+  - One class day for both, with one extra hour of class time: class runs 13:20–17:20, starting one hour earlier than usual
+  - Lecture: uncertainty for regression coefficients; presenting OLS regressions
+  - <span class="badge-read badge-read-required"><i class="fas fa-book-open" aria-hidden="true"></i>Required reading:</span> [MD §§10.1–10.3](https://moderndive.com/10-inference-for-regression.html#regression-refresher) (regression tables, uncertainty, and conditions for inference); [IMS §25.1](https://openintro-ims1.netlify.app/inf-model-mlr#inf-mult-reg-soft) (multiple-regression output).
+  - <span class="badge-read badge-read-optional"><i class="fas fa-book-open" aria-hidden="true"></i>Further reading (optional):</span> QSS §7.3; [MD §10.4](https://moderndive.com/10-inference-for-regression.html#infer-regression) (simulation-based inference).
+  - Presentations: each team presents for 15 minutes, followed by Q&A; exact slots depend on the number of teams
   - Peer evaluation
   - **Preparation:** Review the project instructions and evaluation rubric on eeclass, and prepare your presentation and responses to questions.
   <div class="schedule-deliverables">
-  <span class="badge-due">Due:</span> Final report, Sun Dec 20<br>
+  <span class="badge-due">Due:</span> Final report, Sun Dec 27<br>
   <span class="badge-due">Due:</span> Assignment 5, Sun Dec 27
   </div>
 
@@ -377,7 +372,7 @@ assignments_content: |
   | Data and proposal | Sun Oct 25 |
   | First visualization | Sun Nov 15 |
   | First analysis | Sun Dec 6 |
-  | Final report | Sun Dec 20 |
+  | Final report | Sun Dec 27 |
   | Presentation and Q&A | Thu Dec 24 |
 
   ## Git and GitHub Setup
