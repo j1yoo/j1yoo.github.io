@@ -103,6 +103,8 @@ materials:
     url: "/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.pdf"
     script_url: "/assets/courses/pba/PBA_11_Hypothesis_Testing_Grad.R"
   - title: "Week 15: Models of Uncertainty"
+    url: "/assets/courses/pba/PBA_12_Models_of_Uncertainty_Grad.pdf"
+    script_url: "/assets/courses/pba/PBA_12_Models_of_Uncertainty_Grad.R"
   - title: "Week 16: Inference for Regression and Team Presentations"
 
 schedule_content: |
@@ -282,6 +284,7 @@ schedule_content: |
   </div>
 
   **Week 15 (Dec 17): Models of Uncertainty**
+  <a class="badge-slides" href="/assets/courses/pba/PBA_12_Models_of_Uncertainty_Grad.pdf">Slides</a> <a class="badge-slides" href="/assets/courses/pba/PBA_12_Models_of_Uncertainty_Grad.R" download>R script</a>
   - Normal approximation and standard errors for confidence intervals and hypothesis tests
   - Comparing groups: confidence intervals and two-sample tests for experiments
   - <span class="badge-read badge-read-required"><i class="fas fa-book-open" aria-hidden="true"></i>Required reading:</span> [IMS §§13.1–13.3](https://openintro-ims1.netlify.app/foundations-mathematical#CLTsection) and [IMS §13.6](https://openintro-ims1.netlify.app/foundations-mathematical#casestent) (normal models, standard errors, and confidence intervals); [IMS §20.4](https://openintro-ims1.netlify.app/inference-two-means#mathematical-model-for-estimating-the-difference-in-means) (intervals for a difference in means).
