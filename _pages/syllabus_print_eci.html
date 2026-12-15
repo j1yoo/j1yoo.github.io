@@ -1,0 +1,159 @@
+---
+layout: syllabus_print
+permalink: /teaching/eci/syllabus-print/
+title: ISS5096 syllabus (print)
+course: /teaching/eci/
+sitemap: false
+notes: "Notes: The course schedule is subject to change if necessary. Paper presentation numbers (e.g., 1.1) refer to the Reading Assignments listed above. Items listed as Due are submitted on eeclass before that week's class begins (Thu 14:20). Classes meet every Thursday from Feb 18 to Jun 3, 2027."
+---
+{% comment %}
+  Header and course sections follow the Spring 2026 Word syllabus (assets/courses/eci/ECI_Syllabus.pdf),
+  updated for Spring 2027 with the course page: grading weights, AI policy, presentations, project
+  milestones, textbooks, and reading assignments as on the course page, plus NTHU's AI ethics statement.
+  The weekly schedule comes from the course page.
+{% endcomment %}
+{%- comment -%} The schedule starts on a new page so that its header row is not left alone at the bottom of a page. {%- endcomment -%}
+<style>h2.schedule-heading { break-before: page; page-break-before: always; margin-top: 0; } p.lead { break-after: avoid; page-break-after: avoid; }</style>
+<h1 class="title">ISS5096: Experiments and Causal Inference</h1>
+<p class="instructor">Jaewon Yoo</p>
+<p class="instructor">Assistant Professor<br>Institute of Service Science<br>National Tsing Hua University</p>
+<p class="instructor">Spring 2027</p>
+<table class="info">
+  <tr>
+    <td>
+      <div><em>Course Duration:</em> Feb. 2027 <em>–</em> Jun. 2027</div>
+      <div><em>Class Time:</em> Thursday, 14:20 pm- 17:20 pm</div>
+      <div><em>Office number<span class="cjk">：</span>(03) 5162543</em></div>
+      <div><em>Instructor email:</em> <a href="mailto:jaewon.yoo@iss.nthu.edu.tw">jaewon.yoo@iss.nthu.edu.tw</a></div>
+    </td>
+    <td>
+      <div><em>Classroom:</em> TBA</div>
+      <div class="ta"><em>TA:</em><span>TBA</span></div>
+    </td>
+  </tr>
+</table>
+<h2 class="first">COURSE DESCRIPTION:</h2>
+<p>This course introduces experimental and quasi-experimental methods for causal inference that are widely used in a broad array of domains such as marketing and information systems. The focus of the course is on delivering a breadth of substantive topics and methodological considerations that emerge in utilizing identification-oriented methods. Throughout the course, we will discuss topics that are related to methods such as randomized controlled trials (RCT), difference-in-differences (DiD), matching methods such as propensity score matching (PSM) and coarsened exact matching (CEM), and more advanced topics such as regression discontinuity designs (RDD), double-debiased machine learning (DML), synthetic control methods (SCM), and synthetic difference-in-differences. To foster learning experiences, students will review relevant research papers on each topic and actively engage in presentations and discussions about the nature of causation and alternative means of inferring causal relationships.</p>
+<p>Students will also carry out a collaborative group project for which they will design an experiment and associated plan of analysis in an attempt to draw business insights. Leading tech companies such as Netflix, Microsoft, and Amazon are increasingly paying attention to the importance of business experimentation and causal inference to enhance their decision making, and are hiring employees who are equipped with such analytical tools and mindsets. In line with this growing trend, this course also caters to those who are interested in joining the industry after graduation with one condition: a willingness to work hard on possibly unfamiliar materials.</p>
+<h2>COURSE GOALS:</h2>
+<ul>
+<li><p>Determine which methods and results best support specific empirical inference questions.</p></li>
+<li><p>Gain familiarity with causal inference methods widely used for business analytics.</p></li>
+<li><p>Understand the trade-offs in the design, analysis, and reporting of field, quasi, and natural experiment methods.</p></li>
+</ul>
+<h2>PREREQUISITES:</h2>
+<ul>
+<li><p><strong>Math:</strong> Undergraduate-level probability and statistics; some experience with regression analysis/econometrics is helpful. Basic linear algebra is helpful for following textbook derivations.</p></li>
+<li><p><strong>Programming:</strong> Knowledge of statistical programming (e.g., R and Python).</p></li>
+<li><p><strong>Recommended prior coursework (ISS):</strong> ISS5066 Programming for Business Analytics (PBA) covers statistical inference, R programming, and an introduction to causal inference including potential outcomes and difference-in-differences; ECI goes considerably deeper, with more formal notation and careful assumption-based reasoning. ISS5077 Computational Statistics for Data Science (CSDS) provides a strong background for the statistical foundations, and ISS5090 Business Analytics with Machine Learning (BAML) provides helpful background for the causal machine learning topics in Week 15. Qualified undergraduates and graduate students from other departments are welcome to join the class.</p></li>
+<li><p><strong>Related coursework in other departments:</strong> ECON3033 Econometrics I and ECON3034 Econometrics II (regression methodology and empirical research designs); ECON5099 Causal Inference in Econometrics.</p></li>
+</ul>
+<h2>TEXTBOOK:</h2>
+<p>Students can choose to purchase either the hard copy or the e-book for textbooks 1 and 2, but please be prepared to have the textbooks ready before the beginning of the semester. If you choose to order online, be aware that it might take time for the textbooks to be delivered. So, if you plan to take the course, please make sure to place your order early enough so the books arrive in time.</p>
+<div class="reading">
+<ol>
+<li><p>Angrist, J. D. &amp; Pischke, J.-S. (2009). <em>Mostly Harmless Econometrics: An Empiricist’s Companion</em>. Princeton University Press.</p></li>
+<li><p>Imbens, G. W. &amp; Rubin, D. B. (2015). <em>Causal Inference for Statistics, Social, and Biomedical Sciences</em>. Cambridge University Press.</p></li>
+<li><p>Huntington-Klein, N. (2021). <a href="https://theeffectbook.net/"><em>The Effect: An Introduction to Research Design and Causality</em></a>. CRC Press. (Open-source version provided by the author.)</p></li>
+</ol>
+</div>
+<p class="lead">The following books are optional but may prove useful for additional coverage of some of the course topics.</p>
+<ul>
+<li><p>Gerber, A. S., &amp; Green, D. P. (2012). <em>Field Experiments: Design, Analysis, and Interpretation</em>. W. W. Norton &amp; Company.</p></li>
+<li><p>Morgan, S. L. &amp; Winship, C. (2015). <em>Counterfactuals and Causal Inference</em>. 2nd ed. Cambridge University Press.</p></li>
+<li><p>Angrist, J. D. &amp; Pischke, J.-S. (2015). <em>Mastering ’Metrics</em>. Princeton University Press.</p></li>
+<li><p>Cunningham, S. (2021). <a href="https://mixtape.scunning.com/"><em>Causal Inference: The Mixtape</em></a>. Yale University Press.</p></li>
+<li><p>Hernán, M. A. &amp; Robins, J. M. (2020). <a href="https://miguelhernan.org/whatifbook"><em>Causal Inference: What If</em></a>. CRC Press. (Open-source.)</p></li>
+<li><p>Pearl, J. (2000). <em>Causality: Models, Reasoning, and Inference</em>. Cambridge University Press.</p></li>
+<li><p>Blackwell, M. <a href="https://mattblackwell.github.io/gov2002-book/"><em>A User’s Guide to Statistical Inference and Regression</em></a>. (Open-source.)</p></li>
+<li><p>Rosenbaum, P. R. (2002). <em>Observational Studies</em>. 2nd ed. Springer-Verlag.</p></li>
+<li><p>Rosenbaum, P. R. (2009). <em>Design of Observational Studies</em>. Springer.</p></li>
+<li><p>Wooldridge, J. M. (2010). <em>Econometric Analysis of Cross Section and Panel Data</em>. 2nd ed. MIT Press.</p></li>
+<li><p>Rubin, D. (2006). <em>Matched Sampling for Causal Effects</em>. Cambridge University Press.</p></li>
+<li><p>Manski, C. F. (1995). <em>Identification Problems in the Social Sciences</em>. Harvard University Press.</p></li>
+<li><p>Chernozhukov, V. et al. (2025). <a href="https://causalml-book.org/"><em>Applied Causal Inference Powered by ML and AI</em></a>. (Unpublished, open-source.)</p></li>
+</ul>
+<h2>SOFTWARE TOOLS:</h2>
+<p>We use R (with RStudio) as the primary computing environment. Key packages include <code>tidyverse</code>, <code>fixest</code>, <code>did</code>, <code>rdrobust</code>, <code>MatchIt</code>, <code>WeightIt</code>, <code>grf</code>, <code>dagitty</code>, <code>ggdag</code>, and <code>modelsummary</code>. Students comfortable with Stata or Python may use those for their research projects, but in-class demonstrations and code examples will be in R.</p>
+<h2>COURSE EVALUATION:</h2>
+<h3 class="sub">Grading Policy</h3>
+<p>There are no midterm or final examinations. Performance in this course is assessed through a research project, homework, participation, one-page summaries, and attendance. Here are how each portion of the course contributes to the overall grade:</p>
+<div class="grading">
+<table>
+<tr><th>Category</th><th>Percent of Final Grade</th></tr>
+<tr><td><strong>Research Project</strong></td><td>60%</td></tr>
+<tr><td><strong>Homework</strong></td><td>20%</td></tr>
+<tr><td style="padding-left: 32.6pt">Problem Sets</td><td>10%</td></tr>
+<tr><td style="padding-left: 32.6pt"><em>The Effect</em> Assignments</td><td>10%</td></tr>
+<tr><td><strong>Participation</strong> (incl. presentations)</td><td>10%</td></tr>
+<tr><td><strong>One-Page Summaries</strong></td><td>5%</td></tr>
+<tr><td><strong>Attendance</strong></td><td>5%</td></tr>
+</table>
+</div>
+<h3 class="sub">Course Requirements</h3>
+<ol class="requirements">
+<li><p class="lead"><strong>AI Use Policy*:</strong> Students are permitted to use AI tools (e.g., ChatGPT, Claude) responsibly as editorial assistants and sounding boards to refine, stress-test, or get feedback on their own work, not to generate drafts in their place. <u>The final submission must predominantly reflect the student’s own understanding and reasoning.</u> To maintain academic integrity, students who choose to use AI tools must adhere to the following guidelines:</p> <ol class="alpha"> <li><p><strong>Editor, Not Rewriter:</strong> Use AI to get feedback or inline comments rather than text replacement.</p></li> <li><p><strong>Thorough Explanation:</strong> Provide a detailed explanation of how the AI tool was used.</p></li> <li><p><strong>Original AI Responses:</strong> Submit the original responses generated by the AI tool alongside your submission.</p></li> <li><p><strong>Critical Evaluation:</strong> Critically evaluate the AI-generated content and clearly indicate the AI-generated portions.</p></li> <li><p><strong>Proper Attribution:</strong> Give proper attribution to AI-generated content.</p></li> </ol><p>Two risks deserve attention when using AI for scholarly writing: cognitive offloading (letting the model do the thinking that develops you as a scholar) and voice homogenization (a generic academic voice that erodes your own). Before reaching for AI, ask yourself: “Can I discuss this idea coherently without it?” If the answer is no, AI should not be writing about it on your behalf either. Further guidance and references are on the course website.</p><p>** Remember, <u>attempting to cheat the system by heavily relying on AI-generated content without substantial personal input is ultimately the student’s loss</u>, as it undermines the learning process and personal growth. In line with NTHU’s Implementation Guidelines on AI Ethics Statements and Learning Assessment (September 2026): if AI use is identified but not disclosed as required, the work may be re-evaluated or assigned no credit; when the instructor uses AI to produce teaching materials, this is indicated in the materials; and by enrolling in this course, students are considered to have agreed to this statement.</p></li>
+<li><p><strong>Academic Honesty and Plagiarism*:</strong> All work submitted for academic evaluation must be the student’s own. The penalty for violation of academic integrity will result in a zero for that assignment for the first time. Subsequent violation(s) will result in a failing grade for the course. Plagiarism will also not be tolerated.</p><p class="lead">Academic dishonesty comprises of, but is not limited to, the following:</p><ul><li><p>Cheating: Copying from other students’ quizzes and assignments or allowing others to copy from one’s own.</p></li><li><p>Plagiarism: Using other people’s original work without giving appropriate credit or acknowledgment to the authors or sources.</p></li><li><p>Self-plagiarism: Submitting a piece of work in more than one course without the explicit permission of the instructors involved.</p></li><li><p>Misrepresentation of authorship: Submitting work as one’s own, which has been prepared by or purchased from others.</p></li></ul><p>Students will be asked to upload their submission materials to Turnitin.com, an online plagiarism checker, to ensure academic integrity. Read more about online submission on <a href="http://learning.site.nthu.edu.tw/p/412-1319-7120.php?Lang=en">http://learning.site.nthu.edu.tw/p/412-1319-7120.php?Lang=en</a>.</p></li>
+<li><p><strong>Attendance:</strong> All students are expected to attend every class. Please bring your own hard copy of the course materials, which will be distributed by the instructor before class. If you have any urgent reason to miss a class, you are still responsible for the materials covered during the class and are expected to complete the required work. Attendance will be taken on a regular basis and counts for 5% of the final grade. Class missing will cause about 1% loss of final grade. Students who miss a class should inform me or the TA prior to the class via email or phone call.</p></li>
+<li><p><strong>Attitude/Participation:</strong> Participation (10%) includes both active engagement in class discussions and the quality of your paper introduction presentations. In class, the most important thing for the students is to stay active and engaged about the topic being discussed. Positive contributions to class discussions will increase your score towards attitude. When we discuss a topic in class, effective discussions are only possible if everyone is well prepared. Please, be prepared to open and engage in discussions with your opinions and thoughts.</p></li>
+<li><p><strong>Problem Sets and ‘The Effect’ Assignments:</strong> Methods are tools, and it isn’t very instructive to read a lot about hammers or watch someone else wield a hammer -- you need to get your hands on a hammer or two. In this course, you will have 1) problem sets, which will be a mix of conceptual questions, analytic problems, computer simulations, and data analysis that closely resemble what we discuss in lectures, and 2) assignments from our third textbook, <em>The Effect</em>. I encourage you to work in groups on the homework, but you always need to write your own solutions including your computer code. Also, it is hugely beneficial to attempt the problem sets on your own before working in groups. Assignments are to be submitted on the due date. <em>Late submissions will be penalized 1 percentage point of the assignment’s weight per day</em> (e.g., for an assignment worth 7% of the course grade, turning it in 3 days late caps the attainable score at 4%).</p></li>
+<li><p class="lead"><strong>Journal Article Review:</strong></p><ul><li><p><strong>One-Page Summaries (5%):</strong> Before each class, every student submits a one-page summary of the assigned papers, graded on a complete/incomplete basis. A guideline for the summaries is on the course website.</p></li><li><p><strong>Paper Introduction Presentations (Peer-Reviewed):</strong> Students take turns presenting the papers in the Reading Assignments below. Each student presents two papers: one live in class and one as a recorded video. Presentations should cover the value of the topic and the motivational story, then connect to the methodology we cover in class: where the paper applies the methods, where it stops short or pushes further, and what was particularly interesting about the paper. Recordings are uploaded to MS Teams by Monday of the week the paper is scheduled; all students watch the week’s recording(s) and submit the peer evaluation form before Thursday class. If time permits after the lecture, peers discuss the recorded paper(s) in a roundtable with the presenter. Both presentation quality (for presenters) and evaluation quality (for evaluators) count toward the Participation grade.</p></li></ul></li>
+<li><p><strong>Research Project*:</strong> In lieu of midterms and a final exam, this course requires students to write a short paper applying or extending the causal inference methods we learn in this class. It should be no longer than 20 double-spaced pages and focus on the research design, data, methodology, results, and analysis. Each final project is accompanied by a replication package: a public GitHub repository containing the code, data, and outputs behind the paper, so that the results can be reproduced (details on the course website). Your project grade reflects both the paper and how well you understand it. You should be able to explain your research design, data, code, and results in your own words. I will ask about them during the project meetings and in the Q&amp;A after your final presentation.</p><p class="lead">Here is a brief timetable for the projects:</p><table><tr><th><strong>Milestone</strong></th><th>Due</th></tr><tr><td>Find a collaborator</td><td>Thu Feb 25</td></tr><tr><td>Project proposal (half page)</td><td>Thu Mar 18</td></tr><tr><td>GitHub repository</td><td>Thu Mar 18</td></tr><tr><td>Progress report (5-page memo)</td><td>Thu Apr 22</td></tr><tr><td>Final project report</td><td>Thu May 27</td></tr><tr><td>Final presentation</td><td>Thu Jun 3</td></tr></table></li>
+</ol>
+<h2>READING ASSIGNMENTS:</h2>
+<p>Students present papers from the following five topic groups. Presentation assignments will be finalized before the first presentation week. If you have a top-journal paper that uses a method covered in one of these modules and would prefer to present it instead, please contact the instructor before presentations begin to request a substitution.</p>
+<p class="lead"><strong>1. Field Experiments</strong> (Weeks 4–6)</p>
+<ul>
+<li><p>Angrist, J. D. &amp; Pischke, J.-S. (2009). Ch. 2, “The Experimental Ideal.” <em>Mostly Harmless Econometrics</em>. Princeton University Press.</p></li>
+<li><p>Montaguti, E., Neslin, S. A., &amp; Valentini, S. (2016). “Can Marketing Campaigns Induce Multichannel Buying and More Profitable Customers? A Field Experiment.” <em>Marketing Science</em>, 35(2), 201–217.</p></li>
+<li><p>Sahni, N. S., Zou, D., &amp; Chintagunta, P. K. (2017). “Do Targeted Discount Offers Serve as Advertising? Evidence from 70 Field Experiments.” <em>Management Science</em>, 63(8), 2688–2705.</p></li>
+<li><p>Bapna, R., Ramaprasad, J., Shmueli, G., &amp; Umyarov, A. (2016). “One-Way Mirrors in Online Dating: A Randomized Field Experiment.” <em>Management Science</em>, 62(11), 3100–3122.</p></li>
+<li><p>Cook, T. D., Campbell, D. T., &amp; Shadish, W. R. (2002). Ch. 1, “Experiments and Generalized Causal Inference.” <em>Experimental and Quasi-Experimental Designs for Generalized Causal Inference</em>. Houghton Mifflin.</p></li>
+</ul>
+<p class="lead"><strong>2. Instrumental Variables</strong> (Weeks 7–9)</p>
+<ul>
+<li><p>Angrist, J. D. &amp; Pischke, J.-S. (2009). Ch. 4, “Instrumental Variables in Action.” <em>Mostly Harmless Econometrics</em>. Princeton University Press.</p></li>
+<li><p>Angrist, J. D., Imbens, G. W., &amp; Rubin, D. B. (1996). “Identification of Causal Effects Using Instrumental Variables.” <em>Journal of the American Statistical Association</em>, 91(434), 444–455.</p></li>
+<li><p>Zettelmeyer, F., Scott Morton, F., &amp; Silva-Risso, J. (2006). “How the Internet Lowers Prices: Evidence from Matched Survey and Automobile Transaction Data.” <em>Journal of Marketing Research</em>, 43(2), 168–181.</p></li>
+<li><p>Dewan, S. &amp; Ramaprasad, J. (2012). “Music Blogging, Online Sampling, and the Long Tail.” <em>Information Systems Research</em>, 23(3), 1056–1067.</p></li>
+<li><p>Barron, K., Kung, E., &amp; Proserpio, D. (2021). “The Effect of Home-Sharing on House Prices and Rents: Evidence from Airbnb.” <em>Marketing Science</em>, 40(1), 23–47.</p></li>
+</ul>
+<p class="lead"><strong>3. Difference-in-Differences</strong> (Week 10)</p>
+<ul>
+<li><p>Angrist, J. D. &amp; Pischke, J.-S. (2009). Ch. 5, “Parallel Worlds: Fixed Effects, Difference-in-Differences, and Panel Data.” <em>Mostly Harmless Econometrics</em>. Princeton University Press.</p></li>
+<li><p>Bertrand, M., Duflo, E., &amp; Mullainathan, S. (2004). “How Much Should We Trust Differences-in-Differences Estimates?” <em>Quarterly Journal of Economics</em>, 119(1), 249–275.</p></li>
+<li><p>Dranove, D., Kessler, D., McClellan, M., &amp; Satterthwaite, M. (2003). “Is More Information Better? The Effects of ‘Report Cards’ on Health Care Providers.” <em>Journal of Political Economy</em>, 111(3), 555–588.</p></li>
+<li><p>Goldfarb, A. &amp; Tucker, C. E. (2014). “Conducting Research with Quasi-Experiments: A Guide for Marketers.” <em>Rotman School of Management Working Paper</em> No. 2420920.</p></li>
+<li><p>Foerderer, J., Lueker, N., &amp; Heinzl, A. (2021). “And the Winner Is…? The Desirable and Undesirable Effects of Platform Awards.” <em>Information Systems Research</em>, 32(4), 1155–1172.</p></li>
+</ul>
+<p class="lead"><strong>4. Matching Methods</strong> (Week 11)</p>
+<ul>
+<li><p>Gordon, B. R., et al. (2019). “A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook.” <em>Marketing Science</em>, 38(2), 193–225.</p></li>
+<li><p>Xu, K., Chan, J., Ghose, A., &amp; Han, S. P. (2017). “Battle of the Channels: The Impact of Tablets on Digital Commerce.” <em>Management Science</em>, 63(5), 1469–1492.</p></li>
+<li><p>Adamopoulos, P., Todri, V., &amp; Ghose, A. (2020). “Demand Effects of the Internet-of-Things Sales Channel: Evidence from Automating the Purchase Process.” <em>Information Systems Research</em>, 32(1), 238–267.</p></li>
+<li><p>Kim, J. H., et al. (2021). “Home-Tutoring Services Assisted with Technology: Investigating the Role of Artificial Intelligence Using a Randomized Field Experiment.” <em>Journal of Marketing Research</em>.</p></li>
+<li><p>Son, Y., Oh, W., Han, S. P., &amp; Park, S. (2020). “When Loyalty Goes Mobile: Effects of Mobile Loyalty Apps on Purchase, Redemption, and Competition.” <em>Information Systems Research</em>, 31(3), 835–847.</p></li>
+</ul>
+<p class="lead"><strong>5. Regression Discontinuity Design</strong> (Weeks 12–13)</p>
+<ul>
+<li><p>Angrist, J. D. &amp; Pischke, J.-S. (2009). Ch. 6, “Getting a Little Jumpy: Regression Discontinuity Designs.” <em>Mostly Harmless Econometrics</em>. Princeton University Press.</p></li>
+<li><p>Flammer, C. (2015). “Does Corporate Social Responsibility Lead to Superior Financial Performance? A Regression Discontinuity Approach.” <em>Management Science</em>, 61(11), 2549–2568.</p></li>
+<li><p>Hartmann, W., Nair, H. S., &amp; Narayanan, S. (2011). “Identifying Causal Marketing Mix Effects Using a Regression Discontinuity Design.” <em>Marketing Science</em>, 30(6), 1079–1097.</p></li>
+<li><p>Jo, W., et al. (2020). “Protecting Consumers from Themselves: Assessing Consequences of Usage Restriction Laws on Online Game Usage and Spending.” <em>Marketing Science</em>, 39(1), 117–133.</p></li>
+<li><p>Flammer, C. &amp; Bansal, P. (2017). “Does a Long-Term Orientation Create Value? Evidence from a Regression Discontinuity.” <em>Strategic Management Journal</em>, 38(9), 1827–1847.</p></li>
+</ul>
+<h2>ADDITIONAL READING MATERIALS:</h2>
+<ul>
+<li><p>Holland, Paul W. 1986. “Statistics and Causal Inference.” <em>Journal of the American Statistical Association</em> 81 (396): 945–960.</p></li>
+<li><p>Lin, Winston. 2013. “Agnostic Notes on Regression Adjustments to Experimental Data: Reexamining Freedman’s Critique.” <em>The Annals of Applied Statistics</em> 7 (1): 295–318.</p></li>
+<li><p>Freedman, David A. 2008. “On Regression Adjustments to Experimental Data.” <em>Advances in Applied Mathematics</em> 40 (2): 180–193.</p></li>
+<li><p>Stuart, Elizabeth A. 2010. “Matching Methods for Causal Inference: A Review and a Look Forward.” <em>Statistical Science</em> 25 (1): 1–21.</p></li>
+<li><p>Imai, Kosuke, and In Song Kim. 2019. “When Should We Use Unit Fixed Effects Regression Models for Causal Inference with Longitudinal Data?” <em>American Journal of Political Science</em> 63 (2): 467–490.</p></li>
+<li><p>Baker, Andrew C., David F. Larcker, and Charles C. Y. Wang. 2022. “How Much Should We Trust Staggered Difference-in-Differences Estimates?” <em>Journal of Financial Economics</em> 144 (2): 370–395.</p></li>
+<li><p>Arkhangelsky, Dmitry, Susan Athey, David A. Hirshberg, Guido W. Imbens, and Stefan Wager. 2021. “Synthetic Difference-in-Differences.” <em>American Economic Review</em> 111 (12): 4088–4118.</p></li>
+<li><p>Goodman-Bacon, Andrew. 2021. “Difference-in-Differences with Variation in Treatment Timing.” <em>Journal of Econometrics</em> 225 (2): 254–277.</p></li>
+<li><p>Callaway, Brantly, and Pedro H. C. Sant’Anna. 2021. “Difference-in-Differences with Multiple Time Periods.” <em>Journal of Econometrics</em> 225 (2): 200–230.</p></li>
+<li><p>Chernozhukov, Victor, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian Hansen, Whitney Newey, and James Robins. 2018. “Double/Debiased Machine Learning for Treatment and Structural Parameters.” <em>The Econometrics Journal</em> 21 (1): C1–C68.</p></li>
+<li><p>Angrist, Joshua D., and Jörn-Steffen Pischke. 2017. “Undergraduate Econometrics Instruction: Through Our Classes, Darkly.” <em>Journal of Economic Perspectives</em> 31 (2): 125–144.</p></li>
+<li><p>Angrist, Joshua D., and Jörn-Steffen Pischke. 2010. “The Credibility Revolution in Empirical Economics: How Better Research Design Is Taking the Con out of Econometrics.” <em>Journal of Economic Perspectives</em> 24 (2): 3–30.</p></li>
+</ul>

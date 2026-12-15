@@ -1,0 +1,32 @@
+# Earlier semesters of each course, newest first, keyed by the course page's file name in _teaching/.
+# The teaching page card and the course page list them. The CV does not read this file.
+# Posted copies of older syllabi have the TA line removed.
+eci:
+  - term: "Spring 2026"
+    url: /teaching/eci-2026/
+  - term: "Spring 2025"
+    url: /assets/courses/eci/ISS5096_ECI_Syllabus_Spring_25.pdf
+  - term: "Spring 2024"
+    url: /assets/courses/eci/ISS5096_ECI_Syllabus_Spring_24.pdf
+  - term: "Spring 2023"
+    url: /assets/courses/eci/ISS5096_ECI_Syllabus_Spring_23.pdf
+  - term: "Spring 2022"
+    url: /assets/courses/eci/ISS5096_ECI_Syllabus_Spring_22.pdf
+pba:
+  - term: "Fall 2025"
+    url: /teaching/pba-2025/
+  - term: "Fall 2024"
+    url: /assets/courses/pba/ISS4066_PBA_Undergrad_Syllabus_Fall_24.pdf
+  - term: "Fall 2023"
+    url: /assets/courses/pba/ISS4066_PBA_Undergrad_Syllabus_Fall_23.pdf
+  - term: "Fall 2022"
+    url: /assets/courses/pba/ISS4066_PBA_Undergrad_Syllabus_Fall_22.pdf
+pba-grad:
+  - term: "Fall 2025"
+    url: /teaching/pba-2025/
+  - term: "Fall 2024"
+    url: /assets/courses/pba/ISS5066_PBA_Graduate_Syllabus_Fall_24.pdf
+  - term: "Spring 2024"
+    url: /assets/courses/pba/ISS5066_PBA_Graduate_Syllabus_Spring_24.pdf
+  - term: "Spring 2023"
+    url: /assets/courses/pba/ISS5066_PBA_Graduate_Syllabus_Spring_23.pdf

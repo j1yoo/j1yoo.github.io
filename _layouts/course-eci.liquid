@@ -23,6 +23,12 @@
 
   <div class="eci-container"{% if page.accent %} style="--global-theme-color: {{ page.accent }}; --global-hover-color: {{ page.accent }};"{% endif %}>
 
+    {% if page.current_page %}
+      <p style="margin: 1rem 0 0; padding: 0.6rem 0.9rem; border: 1px solid #e5e5e5; border-left: 4px solid var(--global-theme-color, #555); border-radius: 4px; background: #fafafa; font-size: 0.9rem;">
+        This page is an archive of a previous offering. <a href="{{ page.current_page | relative_url }}">Go to the current course page</a>.
+      </p>
+    {% endif %}
+
     <!-- ════════ Hero ════════ -->
     <div class="eci-hero">
       <div class="row align-items-center">
@@ -110,6 +116,12 @@
               </script>
             {% endif %}
 
+            {% assign past_offerings = site.data.past_offerings[page.slug] %}
+            {% if past_offerings %}
+              <h2 class="mt-4">Previous Offerings</h2>
+              <p style="font-size: 0.9rem; line-height: 1.6;">{% for o in past_offerings %}<a href="{{ o.url | relative_url }}">{{ o.term }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+            {% endif %}
+
           </div>
         </div>
       </div>
@@ -176,6 +188,9 @@
     <div class="eci-section" id="section-materials">
       {% if page.materials %}
         <h2>Lecture Slides &amp; Handouts</h2>
+        {% if page.materials_note %}
+          <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.8rem;">{{ page.materials_note }}</p>
+        {% endif %}
         <ul class="materials-list">
           {% for item in page.materials %}
             <li>

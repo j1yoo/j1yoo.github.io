@@ -43,6 +43,11 @@ nav_order: 6
             {% if course.card_sections %}{{ course.card_title }}{% else %}<a href="{{ course.url | relative_url }}">{{ course.title }}</a>{% endif %}
           </h4>
           <p class="card-text text-muted">{% if course.card_description %}{{ course.card_description }}{% else %}{{ course.description }}{% endif %}</p>
+          {% assign past_offerings = site.data.past_offerings[course.slug] %}
+          {% if past_offerings %}
+            <!-- Above the card's stretched link, so that these links stay clickable. -->
+            <p class="card-text small text-muted" style="position: relative; z-index: 2;">Previous offerings: {% for o in past_offerings %}<a href="{{ o.url | relative_url }}">{{ o.term }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+          {% endif %}
           {% if course.card_sections %}
             {% for sec in course.card_sections %}
               <a href="{{ sec.url | relative_url }}" class="btn btn-outline-secondary btn-sm btn-theme" style="margin: 0 6px 6px 0;">{{ sec.label }}</a>

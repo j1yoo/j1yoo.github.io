@@ -6,9 +6,12 @@
 # printed with the current schedule (see _scripts/generate_syllabus_pdfs.js).
 module Jekyll
   module SyllabusPrint
-    WEEK = /\A\*\*Week\s+(\d+)\s*\(([^)]*)\):\s*(.*?)\*\*\z/
+    # A week heading; a <span> label after it (e.g. TENTATIVE) is printed after the title.
+    WEEK = /\A\*\*Week\s+(\d+)\s*\(([^)]*)\):\s*(.*?)\*\*(\s*<span\b[^>]*>[^<]*<\/span>)?\z/
     READING_BADGE = /\A<span class="badge-read[^"]*">(.*?)<\/span>\s*(.*)\z/m
     PREPARATION = /\A\*\*(Preparation:)\*\*\s*(.*)\z/m
+    # A slide link inside a topic line, not printed like the slide links on their own line
+    SLIDE_LINK = /\s*<a class="badge-slides"[^>]*>.*?<\/a>/
     # Reading labels as the posted syllabus prints them
     LABELS = { 'Further reading (optional):' => 'Further (optional):' }.freeze
 
@@ -30,7 +33,7 @@ module Jekyll
             deliverables << line
           end
         elsif (m = line.match(WEEK))
-          week = { 'number' => m[1], 'date' => m[2], 'title' => inline(m[3]),
+          week = { 'number' => m[1], 'date' => m[2], 'title' => inline(m[3]) + m[4].to_s,
                    'topics' => [], 'reading' => [], 'notes' => [], 'deliverables' => [] }
           weeks << week
         elsif line.start_with?('#')
@@ -60,7 +63,7 @@ module Jekyll
       elsif (m = text.match(PREPARATION))
         week['reading'] << { 'label' => m[1], 'items' => [inline(m[2])] }
       else
-        week['topics'] << inline(text)
+        week['topics'] << inline(text.gsub(SLIDE_LINK, ''))
       end
     end
 
