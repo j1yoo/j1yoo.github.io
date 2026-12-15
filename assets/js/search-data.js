@@ -356,7 +356,12 @@ ninja.data = [{
           section: "News",},{id: "news-ms-student-zhan-yi-liao-co-advised-with-po-an-chen-received-the-2025-best-master-39-s-thesis-award-from-the-algorithms-and-computation-theory-society-of-taiwan-to-be-presented-at-cmct-2026",
           title: 'MS student Zhan-Yi Liao (co-advised with Po-An Chen) received the 2025 Best Master&amp;#39;s...',
           description: "",
-          section: "News",},{id: "teaching-experiments-and-causal-inference",
+          section: "News",},{id: "teaching-experiments-and-causal-inference-spring-2026-archive",
+          title: 'Experiments and Causal Inference (Spring 2026 archive)',
+          description: "A graduate seminar on experimental and quasi-experimental designs for causal inference.",
+          section: "Teaching",handler: () => {
+              window.location.href = "/teaching/eci-2026/";
+            },},{id: "teaching-experiments-and-causal-inference",
           title: 'Experiments and Causal Inference',
           description: "A graduate seminar on experimental and quasi-experimental designs for causal inference.",
           section: "Teaching",handler: () => {
