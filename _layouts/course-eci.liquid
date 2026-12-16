@@ -24,7 +24,7 @@
   <div class="eci-container"{% if page.accent %} style="--global-theme-color: {{ page.accent }}; --global-hover-color: {{ page.accent }};"{% endif %}>
 
     {% if page.current_page %}
-      <p style="margin: 1rem 0 0; padding: 0.6rem 0.9rem; border: 1px solid #e5e5e5; border-left: 4px solid var(--global-theme-color, #555); border-radius: 4px; background: #fafafa; font-size: 0.9rem;">
+      <p style="margin: 1rem 0 0; padding: 0.6rem 0.9rem; border: 1px solid var(--global-divider-color); border-left: 4px solid var(--global-theme-color); border-radius: 4px; background: var(--global-card-bg-color); color: var(--global-text-color); font-size: 0.9rem;">
         This page is an archive of a previous offering. <a href="{{ page.current_page | relative_url }}">Go to the current course page</a>.
       </p>
     {% endif %}
@@ -189,7 +189,7 @@
       {% if page.materials %}
         <h2>Lecture Slides &amp; Handouts</h2>
         {% if page.materials_note %}
-          <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.8rem;">{{ page.materials_note }}</p>
+          <p style="font-size: 0.9rem; color: var(--global-text-color-light); margin-bottom: 0.8rem;">{{ page.materials_note }}</p>
         {% endif %}
         <ul class="materials-list">
           {% for item in page.materials %}

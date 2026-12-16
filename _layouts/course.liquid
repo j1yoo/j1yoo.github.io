@@ -35,7 +35,7 @@ layout: default
 
 <div class="post">
   {% if page.current_pages %}
-    <p style="margin: 1rem 0; padding: 0.6rem 0.9rem; border: 1px solid #e5e5e5; border-left: 4px solid var(--global-theme-color, #555); border-radius: 4px; background: #fafafa; font-size: 0.9rem;">
+    <p style="margin: 1rem 0; padding: 0.6rem 0.9rem; border: 1px solid var(--global-divider-color); border-left: 4px solid var(--global-theme-color); border-radius: 4px; background: var(--global-card-bg-color); color: var(--global-text-color); font-size: 0.9rem;">
       This page is an archive of a previous offering. Current course pages: {% for c in page.current_pages %}<a href="{{ c.url | relative_url }}">{{ c.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}.
     </p>
   {% endif %}
