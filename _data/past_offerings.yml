@@ -1,5 +1,5 @@
 # Earlier semesters of each course, newest first, keyed by the course page's file name in _teaching/.
-# The teaching page card and the course page list them. The CV does not read this file.
+# The teaching page card lists them. The CV does not read this file.
 # Posted copies of older syllabi have the TA line removed.
 eci:
   - term: "Spring 2026"
