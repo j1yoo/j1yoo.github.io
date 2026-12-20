@@ -106,6 +106,8 @@ materials:
     url: "/assets/courses/pba/PBA_12_Models_of_Uncertainty_Grad.pdf"
     script_url: "/assets/courses/pba/PBA_12_Models_of_Uncertainty_Grad.R"
   - title: "Week 16: Inference for Regression and Team Presentations"
+    url: "/assets/courses/pba/PBA_13_Inference_for_Regression_Grad.pdf"
+    script_url: "/assets/courses/pba/PBA_13_Inference_for_Regression_Grad.R"
 
 schedule_content: |
   ## Weekly Schedule (Graduate, Thursdays)
@@ -296,6 +298,7 @@ schedule_content: |
   ### Part IV: Presentations
 
   **Week 16 (Dec 24): Inference for Regression and Team Presentations**
+  <a class="badge-slides" href="/assets/courses/pba/PBA_13_Inference_for_Regression_Grad.pdf">Slides</a> <a class="badge-slides" href="/assets/courses/pba/PBA_13_Inference_for_Regression_Grad.R" download>R script</a>
   - One class day for both, with one extra hour of class time: class runs 13:20–17:20, starting one hour earlier than usual
   - Lecture: uncertainty for regression coefficients; presenting OLS regressions
   - <span class="badge-read badge-read-required"><i class="fas fa-book-open" aria-hidden="true"></i>Required reading:</span> [MD §§10.1–10.3](https://moderndive.com/10-inference-for-regression.html#regression-refresher) (regression tables, uncertainty, and conditions for inference); [IMS §25.1](https://openintro-ims1.netlify.app/inf-model-mlr#inf-mult-reg-soft) (multiple-regression output).
